@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🥪Begin&_·點餐系統</title>
+    <link rel="stylesheet" href="order.css" />
+  </head>
+  <body>
+    <header>
+      <div class="header-content">
+        <div class="header-text">
+          <img src="begin.png" class="logo" alt="小餐車" />
+          <h1>Begin&_</h1>
+          <p>今天想吃什麼呢？</p>
+        </div>
+        <button class="cart-btn" onclick="toggleCart()">
+          🛒 <span id="cartCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <aside class="sidebar">
+          <div class="category-list">
+            <h3>📋 分類</h3>
+            <button
+              class="category-btn active"
+              data-category="all"
+              onclick="filterCategory('all')"
+            >
+              全部
+            </button>
+            <button
+              class="category-btn"
+              data-category="main"
+              onclick="filterCategory('main')"
+            >
+              主食
+            </button>
+            <button
+              class="category-btn"
+              data-category="side"
+              onclick="filterCategory('side')"
+            >
+              小點
+            </button>
+            <button
+              class="category-btn"
+              data-category="drink"
+              onclick="filterCategory('drink')"
+            >
+              飲料
+            </button>
+            <button
+              class="category-btn wheel-cat-btn"
+              data-category="wheel"
+              onclick="filterCategory('wheel')"
+            >
+              🎰 轉盤
+            </button>
+          </div>
+
+          <div class="history-section">
+            <h3>📜 訂單記錄</h3>
+            <div id="orderHistory"></div>
+          </div>
+        </aside>
+
+        <section class="menu-section">
+          <div class="menu-grid" id="menuGrid"></div>
+        </section>
+      </div>
+    </main>
+
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-panel" id="cartPanel">
+      <div class="cart-header">
+        <h2>🛒 購物車</h2>
+        <button class="close-btn" onclick="toggleCart()">✕</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>小計</span>
+          <span id="subtotal">$0</span>
+        </div>
+        <div class="summary-row">
+          <span>運費</span>
+          <span id="deliveryFee">$0</span>
+        </div>
+        <div class="summary-row total">
+          <span>總計</span>
+          <span id="total">$0</span>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">🧾 送出訂單</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- Discount Wheel -->
+    <div class="wheel-container" id="wheelContainer">
+      <div class="wheel-inner">
+        <div class="wheel-pointer">
+          <img src="pocky.png" class="pointer-cat" alt="貓咪指針" />
+        </div>
+        <canvas id="wheelCanvas" width="240" height="240"></canvas>
+        <button class="spin-btn" id="spinBtn">轉！</button>
+      </div>
+      <div class="wheel-discount-badge" id="wheelDiscountBadge" style="display:none"></div>
+    </div>
+
+    <script src="order.js"></script>
+  </body>
+</html>
